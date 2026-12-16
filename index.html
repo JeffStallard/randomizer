@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f9f8">
-  <meta name="description" content="A fair, simple two-person shower randomizer.">
+  <meta name="description" content="A fair, simple shower randomizer with customizable choices.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
   <title>Shower Randomizer</title>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=2"></script>
 </head>
 <body>
   <main class="shell">
@@ -21,18 +21,7 @@
     </header>
 
     <section class="picker" aria-label="Randomizer">
-      <div class="participants">
-        <div class="participant" id="candidate-0">
-          <span class="avatar avatar-one" aria-hidden="true">1</span>
-          <span class="name" id="name-0">Person 1</span>
-          <span class="selection" aria-hidden="true"></span>
-        </div>
-        <div class="participant" id="candidate-1">
-          <span class="avatar avatar-two" aria-hidden="true">2</span>
-          <span class="name" id="name-1">Person 2</span>
-          <span class="selection" aria-hidden="true"></span>
-        </div>
-      </div>
+      <div class="participants" id="participants" aria-label="Choices"></div>
 
       <div class="result" role="status" aria-live="polite" aria-atomic="true">
         <p id="result-label">Ready when you are</p>
@@ -45,14 +34,14 @@
     </section>
 
     <details id="settings">
-      <summary>Edit names</summary>
+      <summary>Edit choices</summary>
       <form id="names-form">
-        <label for="first">First name</label>
-        <input id="first" maxlength="32" autocomplete="off" required>
-        <label for="second">Second name</label>
-        <input id="second" maxlength="32" autocomplete="off" required>
-        <button class="save" type="submit">Save names</button>
-        <p id="save-note" class="privacy">Names stay on this device.</p>
+        <div id="choice-count" class="privacy">2 choices</div>
+        <div id="choice-fields" class="choice-fields"></div>
+        <button class="add-choice" id="add-choice" type="button">+ Add choice</button>
+        <button class="save" type="submit">Save choices</button>
+        <button class="cancel" id="cancel-edit" type="button">Cancel</button>
+        <p id="save-note" class="privacy">Choices stay on this device.</p>
       </form>
     </details>
 
