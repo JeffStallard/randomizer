@@ -1,15 +1,37 @@
 # Shower Randomizer
 
-A small, mobile-friendly picker for deciding who showers first. Each draw selects one of two participants with an equal 50/50 chance.
+A mobile-friendly, two-person picker that settles who showers first. Each draw has an equal 50/50 chance, independent of previous draws.
 
-## Getting started
+## Use the app
 
-The planned GitHub Pages address is [jeffstallard.github.io/randomizer](https://jeffstallard.github.io/randomizer/).
+After GitHub Pages is enabled, visit [jeffstallard.github.io/randomizer](https://jeffstallard.github.io/randomizer/).
 
-Once the app is deployed, open it in Chrome on Android. Set the two names using **Edit names**, then tap **Pick randomly**. Install it from Chrome's menu to have it on your home screen.
+1. Select **Edit names** and enter two names.
+2. Tap **Save names**.
+3. Tap **Pick randomly**. The selected person is highlighted and announced.
 
-Names are stored on the device, not in the public source code. The project has no backend, tracking, or external dependencies.
+To install on Android, open the site in Chrome, then use **Install app** or **Add to Home screen** in the browser's menu. The app may also display an install button. Once the page reports that offline use is ready, it is designed to work without an internet connection.
 
-## Project status
+The first visit or an updated version requires a network connection. Names are saved in local browser storage on the device. The public repository contains generic placeholders only, not family names.
 
-Repository initialized; app implementation and deployment are in progress.
+## Deployment
+
+In the repository's **Settings → Pages**, choose **Deploy from a branch**, select the `main` branch and `/(root)`, and save. GitHub Pages hosts the static files without a build process.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | App interface |
+| `styles.css` | Responsive styling |
+| `app.js` | Independent random draws, names, and installation UI |
+| `manifest.webmanifest` | PWA metadata and icon references |
+| `sw.js` | Service worker for offline caching |
+| `icons/` | Android home-screen icons |
+| `.nojekyll` | Serve the static files as written |
+
+The app does not need a backend, account, external scripts, or advertising.
+
+## Background
+
+The project started as a two-option randomizer in a ChatGPT conversation and was developed into an installable web app for everyday use.
