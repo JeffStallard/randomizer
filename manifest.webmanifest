@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Shower Randomizer",
-  "short_name": "Shower Picker",
+  "name": "Jeff's Randomizer",
+  "short_name": "Jeff's Randomizer",
   "description": "A fair picker with customizable choices for shower night.",
   "start_url": "./",
   "scope": "./",

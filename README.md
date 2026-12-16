@@ -1,4 +1,4 @@
-# Shower Randomizer
+# Jeff's Randomizer
 
 A mobile-friendly picker that settles who showers first. Configure 2–20 choices. Each choice has an equal chance, independent of previous draws.
 

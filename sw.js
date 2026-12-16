@@ -1,8 +1,8 @@
 "use strict";
 const PREFIX = "shower-randomizer-cache-";
-const CACHE = PREFIX + "v2";
+const CACHE = PREFIX + "v3";
 const BASE = new URL("./", self.location.href);
-const FILES = ["./", "./index.html", "./styles.css?v=2", "./app.js?v=2", "./manifest.webmanifest",
+const FILES = ["./", "./index.html", "./styles.css?v=2", "./app.js?v=2", "./manifest.webmanifest", "./manifest.webmanifest?v=3",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png"];
 const PRECACHE = FILES.map(file => new URL(file, BASE).href);
 self.addEventListener("install", event => {
