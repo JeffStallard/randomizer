@@ -35,3 +35,9 @@ The app does not need a backend, account, external scripts, or advertising.
 ## Background
 
 The project started as a two-option randomizer in a ChatGPT conversation and was developed into an installable web app for everyday use.
+
+## Additional app: Pixel Studio
+
+A separate, original color-by-number app for phones and tablets: [Open Pixel Studio](https://jeffstallard.github.io/randomizer/coloring/).
+
+The application source and instructions are in [`coloring/`](coloring/README.md). It has its own installation icon, manifest, and offline service worker.

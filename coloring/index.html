@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2fa">
+  <meta name="description" content="A relaxing pixel coloring studio with original artwork, photos, and offline play.">
+  <title>Pixel Studio</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css?v=1">
+  <script defer src="./art-data.js?v=1"></script>
+  <script defer src="./engine.js?v=1"></script>
+  <script defer src="./app.js?v=1"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" id="brand-home" href="./" aria-label="Pixel Studio home">
+      <img src="./icons/icon-192.png" alt="" width="42" height="42">
+      <span>Pixel Studio</span>
+    </a>
+    <button id="install-button" class="button ghost small" hidden>Install</button>
+    <span id="offline-indicator" class="status-chip" hidden><span></span> Offline ready</span>
+  </header>
+
+  <main id="gallery-view" class="gallery-view">
+    <section class="gallery-heading">
+      <div>
+        <h1>Choose a picture</h1>
+        <p>Color numbered pixels, one shade at a time.</p>
+      </div>
+      <button id="import-button" class="button primary">＋ From a photo</button>
+    </section>
+    <nav class="tabs" aria-label="Art collection">
+      <button class="tab active" data-tab="browse" aria-selected="true">Explore</button>
+      <button class="tab" data-tab="mine" aria-selected="false">My art</button>
+    </nav>
+    <div id="categories" class="categories" aria-label="Filter pictures"></div>
+    <div class="gallery-info">
+      <span id="picture-count">31 pictures</span>
+      <select id="my-filter" aria-label="Filter my art" hidden>
+        <option value="all">All my art</option>
+        <option value="progress">In progress</option>
+        <option value="complete">Completed</option>
+        <option value="photo">My photos</option>
+      </select>
+    </div>
+    <section id="gallery" class="gallery" aria-label="Pictures"></section>
+    <div id="empty-gallery" class="empty" hidden>
+      <h2>No artwork yet</h2>
+      <p>Choose a picture or import a photo to start coloring.</p>
+      <button class="button primary" id="browse-empty">Explore pictures</button>
+    </div>
+    <footer class="gallery-footer">Original artwork · No ads · Your photos and progress stay on this device.</footer>
+  </main>
+
+  <main id="editor-view" class="editor-view" hidden>
+    <header class="editor-heading">
+      <button class="button ghost back" id="back-button">‹ Gallery</button>
+      <div class="editor-title">
+        <h1 id="art-title">Color a picture</h1>
+        <div class="editor-meta">
+          <span id="art-size"></span>
+          <select id="difficulty" aria-label="Picture difficulty">
+            <option value="16">Easy · 16 px</option>
+            <option value="24">Medium · 24 px</option>
+            <option value="40">Hard · 40 px</option>
+          </select>
+        </div>
+      </div>
+      <button id="export-button" class="button ghost small">Export PNG</button>
+    </header>
+    <div class="progress-row">
+      <div id="progress-track" class="progress-track" role="progressbar" aria-label="Coloring progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill"></div>
+      </div>
+      <span id="progress-text">0%</span>
+    </div>
+    <div class="editor-grid">
+      <section class="canvas-card" aria-label="Coloring canvas">
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="color-canvas" tabindex="0" aria-label="Coloring grid. Tap matching numbered cells. Use arrow keys and space for keyboard coloring."></canvas>
+          <div id="completion-message" class="completion" hidden>✓ Picture complete!</div>
+        </div>
+        <div class="canvas-tools" aria-label="Coloring and zoom tools">
+          <div class="tool-group" aria-label="Gesture mode">
+            <button class="tool active" id="paint-tool" aria-pressed="true" title="Paint matching cells"><span aria-hidden="true">▧</span> Paint</button>
+            <button class="tool" id="pan-tool" aria-pressed="false" title="Drag to move"><span aria-hidden="true">✥</span> Move</button>
+          </div>
+          <div class="tool-group zoom-tools" aria-label="Zoom">
+            <button class="tool icon-button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button class="tool" id="fit-button">Fit</button>
+            <button class="tool icon-button" id="zoom-in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </section>
+      <aside class="palette-panel">
+        <div class="palette-heading">
+          <div>
+            <h2>Color palette</h2>
+            <p id="color-status">Select a number</p>
+          </div>
+          <span class="palette-total" id="remaining-total"></span>
+        </div>
+        <div id="palette" class="palette" aria-label="Colors"></div>
+        <div class="actions" aria-label="Coloring actions">
+          <button id="hint-button" class="button light">Hint</button>
+          <button id="fill-button" class="button light">Fill color</button>
+          <button id="undo-button" class="button light" disabled>Undo</button>
+        </div>
+        <div class="panel-footer">
+          <span id="save-status" role="status" aria-live="polite">Progress saved locally</span>
+          <button class="text-button" id="reset-button">Start over</button>
+        </div>
+        <p id="touch-tip" class="hint-text">Tap or drag to color. Pinch to zoom; use Move to pan.</p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="import-dialog" class="dialog">
+    <form id="import-form">
+      <div class="dialog-heading">
+        <h2>Create from a photo</h2>
+        <button class="close-button" id="close-import" type="button" aria-label="Close">×</button>
+      </div>
+      <p>Your image is converted on your device and never uploaded.</p>
+      <label for="photo-file">Choose an image</label>
+      <input type="file" id="photo-file" accept="image/*" required>
+      <label for="photo-name">Picture name</label>
+      <input id="photo-name" maxlength="48" placeholder="My picture">
+      <div class="dialog-options">
+        <div><label for="photo-size">Difficulty</label>
+        <select id="photo-size"><option value="16">Easy · 16 px</option><option value="24" selected>Medium · 24 px</option><option value="40">Hard · 40 px</option></select></div>
+        <div><label for="photo-colors">Colors</label>
+        <select id="photo-colors"><option value="8">8 colors</option><option value="12" selected>12 colors</option><option value="16">16 colors</option><option value="24">24 colors</option></select></div>
+      </div>
+      <p id="import-message" role="status" aria-live="polite"></p>
+      <button class="button primary wide" id="create-photo" type="submit">Create picture</button>
+    </form>
+  </dialog>
+  <dialog id="reset-dialog" class="dialog">
+    <div class="dialog-heading"><h2>Start over?</h2></div>
+    <p>This removes your coloring progress for this picture only.</p>
+    <div class="confirm-actions">
+      <button class="button light" id="cancel-reset">Keep coloring</button>
+      <button class="button danger" id="confirm-reset">Start over</button>
+    </div>
+  </dialog>
+  <noscript>Enable JavaScript to use Pixel Studio.</noscript>
+</body>
+</html>
